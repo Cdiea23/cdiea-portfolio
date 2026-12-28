@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b12">
+<title>CDIEA — Graphic Designer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap');
+:root{--bg:#050a10;--panel:#0a1520;--cyan:#21c8ff;--blue:#0879ff;--white:#eef8ff;--muted:#91a8b8;--line:rgba(104,204,255,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 8% 24%,rgba(0,135,255,.22),transparent 28%),radial-gradient(ellipse at 92% 58%,rgba(0,190,255,.12),transparent 25%),linear-gradient(90deg,transparent 0 10%,rgba(20,125,190,.04) 10.2%,transparent 10.5% 89%,rgba(20,125,190,.04) 89.2%,transparent 89.5%)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:.16em;font-size:22px}.logo span{color:var(--cyan)}.nav{display:flex;gap:28px;color:#b7c8d4;font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}.nav a:hover{color:var(--cyan)}
+.hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:75px 0 60px;position:relative}
+.eyebrow{color:var(--cyan);font:11px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(54px,8vw,100px);line-height:.88;letter-spacing:-.075em;margin:20px 0}.hero h1 em{font-family:'Playfair Display',serif;font-weight:500;color:var(--cyan);letter-spacing:-.06em}.hero p{max-width:430px;color:var(--muted);font-size:15px;line-height:1.8}.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.btn{padding:13px 19px;border:1px solid var(--cyan);font:11px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;transition:.25s}.btn.primary{background:var(--cyan);color:#00121d}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #00bfff33}
+.hero-art{height:380px;position:relative;display:grid;place-items:center}.orb{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#70e5ff,#0098ef 48%,#064fba 75%);box-shadow:0 0 80px #009dff55;position:absolute}.screen{width:330px;height:215px;position:relative;z-index:2;background:#071a2a;border:7px solid #163f65;border-radius:12px;box-shadow:0 25px 60px #000b,0 0 35px #00aaff44;transform:perspective(700px) rotateY(-9deg) rotateX(4deg);padding:12px}.screen-top{height:14px;border-bottom:1px solid #245777;display:flex;gap:5px}.screen-top i{width:5px;height:5px;border-radius:50%;background:var(--cyan)}.screen-content{display:grid;grid-template-columns:1fr 2fr;gap:8px;height:155px;padding-top:10px}.screen-side{background:linear-gradient(150deg,#0d3151,#06111c)}.screen-main{background:linear-gradient(135deg,#087bca,#06182b);padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:7px}.screen-main b{background:linear-gradient(135deg,#ffb43e,#ef4d54);border-radius:3px}.screen-main span{background:#12c9ee;border-radius:3px}.screen-main span:last-child{grid-column:span 2;background:#122e4d}.stand{position:absolute;z-index:1;bottom:44px;width:210px;height:18px;background:linear-gradient(#bceeff,#2779a8);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}.stand:after{content:"";position:absolute;width:60px;height:50px;background:#1b608e;left:75px;top:0}.float{position:absolute;color:var(--cyan);font:12px 'DM Mono';border:1px solid #21c8ff66;padding:10px 13px;transform:rotate(12deg);box-shadow:0 0 24px #00aaff33}.f1{top:20px;right:12px}.f2{bottom:35px;left:0;transform:rotate(-12deg)}
+@keyframes drift{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -6px;rotate:3deg}}
+
+.hex{position:absolute;width:42px;height:48px;border:1px solid #29caff99;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:linear-gradient(135deg,#21c8ff22,transparent);filter:drop-shadow(0 0 8px #00bfff)}.h1{top:30px;left:3%}.h2{right:4%;bottom:7%}.h3{top:47%;left:48%}
+.section{padding:70px 0 76px;border-top:1px solid var(--line);position:relative}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}.script{font:italic 22px 'Playfair Display',serif;color:var(--cyan);display:block;margin-bottom:-2px}.section h2{font-size:clamp(32px,5vw,48px);line-height:.95;letter-spacing:-.055em;margin:0;text-transform:uppercase}.section h2 span{color:var(--cyan)}.section-note{color:var(--muted);font:10px 'DM Mono';letter-spacing:.1em;text-transform:uppercase}
+.skills-layout{display:block}.skills-layout>div:first-child{max-width:650px;margin-bottom:24px}.skill-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.skill{min-height:92px;padding:16px 13px;background:linear-gradient(145deg,#0d2435,#08111b);border:1px solid var(--line);font-size:12px;display:flex;flex-direction:column;justify-content:center;transition:transform .25s,border-color .25s,background .25s}.skill:hover{transform:translateY(-4px);border-color:#21c8ff88;background:linear-gradient(145deg,#10314a,#081722)}.skill small{display:block;color:var(--cyan);font:9px 'DM Mono';margin-bottom:9px;letter-spacing:.05em}.skill b{font-weight:600;line-height:1.35}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.project{min-height:185px;position:relative;overflow:hidden;background:#102638;border:1px solid #1b5878;transition:.3s}.project:hover{transform:translateY(-5px);box-shadow:0 15px 35px #00aaff20}.project-art{height:100%;min-height:185px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate}.project-art:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--art,linear-gradient(135deg,#112b44,#06111a))}.project-art:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-30px;top:-45px;background:var(--glow,rgba(0,190,255,.28));filter:blur(2px);z-index:-1}.project-tag{font:9px 'DM Mono';letter-spacing:.15em;color:#c9f5ff}.project-title{font-weight:800;font-size:clamp(20px,3vw,30px);line-height:.95;letter-spacing:-.05em;text-transform:uppercase;max-width:85%}.project-sub{font:10px 'DM Mono';color:#c4d9e5;letter-spacing:.06em}
+.art-a{--art:linear-gradient(135deg,#421b44,#f05b68 55%,#ffbd64);--glow:#ffbf4c66}.art-b{--art:linear-gradient(140deg,#071b31,#0c8db7 55%,#70e4e8);--glow:#00d9ff77}.art-c{--art:linear-gradient(135deg,#10141e,#573a28,#d89a52);--glow:#eab35c66}.art-d{--art:linear-gradient(135deg,#081c25,#086b70,#b1d7b7);--glow:#1bffe066}.art-e{--art:linear-gradient(135deg,#160f2a,#6b3b9c,#f05a86);--glow:#ca75ff66}.art-f{--art:linear-gradient(135deg,#111b2d,#204b78,#e2b76a);--glow:#65caff66}
+.poster-word{font-size:38px;line-height:.8;font-weight:800;letter-spacing:-.08em}.poster-line{width:70%;height:2px;background:#fff9;margin-top:12px}.social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.social{aspect-ratio:1/1.08;padding:14px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #2c5b77;background:linear-gradient(145deg,#0b324b,#06121e);overflow:hidden;position:relative}.social:nth-child(2n){background:linear-gradient(145deg,#632b28,#14131c)}.social:nth-child(3n){background:linear-gradient(145deg,#075b78,#091d2d)}.social strong{font-size:clamp(16px,2.2vw,26px);line-height:.95;letter-spacing:-.06em;text-transform:uppercase;z-index:1}.social small{font:9px 'DM Mono';letter-spacing:.1em;color:#bdeeff;z-index:1}.social:after{content:"";position:absolute;width:120px;height:120px;border:1px solid #b7f2ff88;border-radius:50%;right:-30px;bottom:-30px;box-shadow:0 0 0 12px #5edbff12,0 0 0 25px #5edbff0a}
+.video-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}
+.category-note{color:var(--muted);font-size:12px;line-height:1.7;max-width:560px;margin:-12px 0 22px}
+.book-grid{grid-template-columns:repeat(3,1fr)}
+.book-cover{min-height:250px}
+.logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.logo-tile{min-height:150px;border:1px solid var(--line);background:linear-gradient(145deg,#0b2435,#07111b);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.logo-mark{width:78px;height:78px;border:2px solid var(--cyan);display:grid;place-items:center;font-size:29px;font-weight:800;letter-spacing:-.1em;color:var(--white);transform:rotate(-8deg);box-shadow:0 0 28px #21c8ff22}
+.logo-tile:nth-child(2) .logo-mark{border-radius:50%;transform:none}
+.logo-tile:nth-child(3) .logo-mark{border-radius:22px;transform:rotate(8deg)}
+.logo-tile:nth-child(4) .logo-mark{clip-path:polygon(50% 0,100% 100%,0 100%);border:0;background:linear-gradient(145deg,#21c8ff,#0879ff);padding-top:22px}
+.logo-caption{position:absolute;bottom:12px;left:12px;font:9px 'DM Mono';letter-spacing:.12em;color:#bdeeff}
+.contact-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px auto 15px}
+.contact-links a,.copy-email{padding:12px 16px;border:1px solid var(--line);background:#0a1a27;color:var(--white);font:10px 'DM Mono';letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.contact-links a:hover,.copy-email:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.copy-email{margin-top:9px;background:transparent}
+.copy-status{min-height:18px;color:var(--cyan);font:10px 'DM Mono';margin-top:8px}
+.video-feature{min-height:245px;background:linear-gradient(130deg,#061a2a,#087fba 55%,#06121f);border:1px solid #1d668d;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.play{width:66px;height:66px;border:1px solid #b8efff;border-radius:50%;display:grid;place-items:center;background:#06172588;box-shadow:0 0 35px #00baff55}.play:after{content:"";margin-left:5px;border-left:16px solid #b9f3ff;border-top:10px solid transparent;border-bottom:10px solid transparent}.video-feature:before{content:"MOTION / EDIT / STORY";position:absolute;left:20px;top:20px;font:10px 'DM Mono';letter-spacing:.18em;color:#b8edff}.video-feature:after{content:"CDIEA";position:absolute;right:15px;bottom:-22px;font-size:100px;font-weight:800;letter-spacing:-.1em;color:#ffffff0b}.video-side{padding:25px;background:#0a1722;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}.video-side h3{font-size:27px;line-height:1;margin:12px 0}.video-side p{font-size:13px;line-height:1.7;color:var(--muted)}
+.contact{padding:82px 0 88px;background:radial-gradient(ellipse at 15% 70%,#07517a33,transparent 42%),radial-gradient(ellipse at 90% 10%,#0879ff18,transparent 35%)}.contact-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:clamp(25px,5vw,54px);border:1px solid #2b789766;background:linear-gradient(135deg,#0b1c2aee,#07111bee);box-shadow:0 24px 70px #0005;position:relative;overflow:hidden}.contact-panel:after{content:'LET’S TALK';position:absolute;right:-20px;bottom:-35px;font-size:clamp(65px,11vw,130px);font-weight:800;letter-spacing:-.09em;color:#ffffff05;pointer-events:none}.contact-copy,.contact-card{position:relative;z-index:1}.contact h2{font-size:clamp(38px,5.5vw,70px);line-height:.95;letter-spacing:-.07em;margin:15px 0 18px}.contact p{color:var(--muted);max-width:450px;margin:0;line-height:1.75;font-size:14px}.contact-card{padding:25px;background:#0c2232;border:1px solid #2b789766}.contact-card-label{font:10px 'DM Mono';letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}.email-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 20px;padding:14px;background:#06131e;border:1px solid var(--line);font-size:clamp(12px,1.5vw,15px);overflow-wrap:anywhere}.email-line strong{font-weight:600}.email-line a{color:var(--cyan);font-size:11px;white-space:nowrap}.contact-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 13px}.contact-links a{padding:12px 8px;text-align:center;border:1px solid var(--line);background:#081824;color:var(--white);font:9px 'DM Mono';letter-spacing:.04em;text-transform:uppercase;transition:.25s}.contact-links a:hover,.copy-email:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}.copy-email{width:100%;padding:12px 16px;border:1px solid var(--cyan);background:#21c8ff;color:#00121d;font:10px 'DM Mono';letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.25s}.copy-status{min-height:16px;color:var(--cyan);font:9px 'DM Mono';margin-top:9px;text-align:center}.footer{border-top:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;color:#7893a5;font:10px 'DM Mono';letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.show{opacity:1;transform:none}
+@media(max-width:700px){.topbar{height:65px}.nav{gap:12px;font-size:9px}.nav a:nth-child(2){display:none}.hero{grid-template-columns:1fr;padding:60px 0 35px;gap:5px}.hero-art{height:300px}.orb{width:235px;height:235px}.screen{width:min(300px,85vw);height:195px}.screen-content{height:135px}.stand{bottom:24px}.skills-layout{display:block}.skill-list{grid-template-columns:repeat(3,minmax(0,1fr))}.skill{min-height:82px}.project-grid{grid-template-columns:repeat(2,1fr)}.project{min-height:160px}.project-art{min-height:160px}.social-grid{grid-template-columns:repeat(2,1fr)}.video-layout{grid-template-columns:1fr}.section{padding:55px 0}.book-grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.contact-panel{grid-template-columns:1fr;gap:28px}.contact-links{grid-template-columns:repeat(3,1fr)}.footer{gap:12px;flex-direction:column;text-align:center}}
+@media(max-width:390px){.skill-list{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-panel{padding:22px 17px}.contact-card{padding:17px}.nav{gap:8px}.logo{font-size:18px}.project-grid{gap:9px}.project-art{padding:13px}.skill-list{gap:7px}.skill{padding:14px 11px}}
+@media(min-width:701px) and (max-width:1050px){.skill-list{grid-template-columns:repeat(3,minmax(0,1fr))}.contact-panel{gap:25px;padding:30px}}
+.contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin:16px 0 22px;padding-bottom:22px;border-bottom:1px solid var(--line)}.contact-form .field{display:flex;flex-direction:column;min-width:0}.contact-form .wide{grid-column:1/-1}.contact-form label{margin-bottom:7px;color:#b7c8d4;font:10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.contact-form input,.contact-form textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:0;background:#06131e;color:var(--white);font:14px/1.5 'DM Sans',sans-serif;transition:border-color .25s}.contact-form textarea{min-height:112px;resize:vertical}.contact-form input:focus,.contact-form textarea:focus{outline:1px solid var(--cyan);border-color:var(--cyan)}.contact-form [aria-invalid=true]{border-color:#ff8f8f}
+.field-error{color:#ff9d9d;font-size:12px;line-height:1.4}.field-error:not(:empty){margin-top:6px}.contact-form .honey{display:none}
+.form-submit{padding:14px 16px;border:1px solid var(--cyan);background:var(--cyan);color:#00121d;font:11px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.25s}.form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 30px #00bfff33}.form-submit:focus-visible{outline:2px solid var(--white);outline-offset:2px}.form-submit:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+.form-status{color:var(--cyan);font-size:14px;line-height:1.5;text-align:center}.form-status:empty{display:none}.form-status.error{color:#ff9d9d}
+@media(max-width:700px){.contact-form input,.contact-form textarea{font-size:16px}}
+@media(max-width:390px){.contact-form{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="logo" href="#home">CD<span>I</span>EA.</a>
+  <nav class="nav"><a href="#skills">Skills</a><a href="#work">Portfolio</a><a href="#videos">Videos</a><a href="#contact">Contact ↗</a></nav>
+</header>
+<main>
+<section class="wrap hero" id="home">
+  <div>
+    <div class="eyebrow">Independent graphic designer · Visual storyteller</div>
+    <h1>DESIGN<br>WITH <em>intent.</em></h1>
+    <p>I’m CDIEA — a graphic designer creating bold visuals, thoughtful layouts and digital experiences that make ideas impossible to ignore.</p>
+    <div class="actions"><a class="btn primary" href="#work">Explore my work ↘</a><a class="btn" href="#contact">Let’s connect ↗</a></div>
+  </div>
+  <div class="hero-art" aria-label="Abstract creative workstation illustration">
+    <div class="orb"></div><div class="hex h1"></div><div class="hex h2"></div><div class="hex h3"></div>
+    <div class="screen"><div class="screen-top"><i></i><i></i><i></i></div><div class="screen-content"><div class="screen-side"></div><div class="screen-main"><b></b><span></span><span></span></div></div></div><div class="stand"></div>
+    
+    <div class="float f1">CREATIVE<br>STUDIO / 01</div><div class="float f2">IDEAS → VISUALS</div>
+  </div>
+</section>
+<section class="section" id="skills"><div class="wrap">
+  <div class="section-head"><div><span class="script">What I do</span><h2>My <span>skills</span></h2></div><div class="section-note">01 — Creative toolkit</div></div>
+  <div class="skills-layout reveal">
+    <div><p style="color:var(--muted);line-height:1.8;font-size:14px">From a first rough idea to a polished final visual, I bring design, composition and detail together to build a clear visual identity.</p></div>
+    <div class="skill-list">
+      <div class="skill"><small>01 / DESIGN</small><b>Graphic Design</b></div><div class="skill"><small>02 / TYPE</small><b>Typography</b></div>
+      <div class="skill"><small>03 / BRAND</small><b>Visual Identity</b></div><div class="skill"><small>04 / DIGITAL</small><b>Social Media Design</b></div>
+      <div class="skill"><small>05 / IMAGE</small><b>Photo Manipulation</b></div><div class="skill"><small>06 / MOTION</small><b>Video Editing</b></div>
+      <div class="skill"><small>07 / YOUTUBE</small><b>Thumbnail Design</b></div>
+      <div class="skill"><small>08 / IDENTITY</small><b>Logo Design</b></div>
+      <div class="skill"><small>09 / EDITORIAL</small><b>Book Cover Design</b></div>
+      <div class="skill"><small>10 / PRODUCT</small><b>Packaging Design</b></div>
+    </div>
+  </div>
+</div></section>
+<section class="section" id="work"><div class="wrap">
+  <div class="section-head"><div><span class="script">Selected creations</span><h2>Graphic <span>designs</span></h2></div><div class="section-note">02 — Posters & artwork</div></div>
+  <div class="project-grid reveal">
+    <article class="project"><div class="project-art art-a"><span class="project-tag">POSTER / 001</span><div><div class="poster-word">AFTER<br>DARK</div><div class="poster-line"></div><span class="project-sub">A NIGHT TO REMEMBER</span></div></div></article>
+    <article class="project"><div class="project-art art-b"><span class="project-tag">CAMPAIGN / 002</span><div><div class="poster-word">MAKE<br>WAVES.</div><span class="project-sub">FIND YOUR BLUE</span></div></div></article>
+    <article class="project"><div class="project-art art-c"><span class="project-tag">EDITORIAL / 003</span><div><div class="poster-word">TIME<br>LESS</div><span class="project-sub">FORM MEETS FUNCTION</span></div></div></article>
+    <article class="project"><div class="project-art art-d"><span class="project-tag">BRANDING / 004</span><div><div class="poster-word">PURE<br>FORM</div><span class="project-sub">LESS, BUT BETTER</span></div></div></article>
+    <article class="project"><div class="project-art art-e"><span class="project-tag">EVENT / 005</span><div><div class="poster-word">NEW<br>ENERGY</div><span class="project-sub">A DIFFERENT FREQUENCY</span></div></div></article>
+    <article class="project"><div class="project-art art-f"><span class="project-tag">ART DIRECTION / 006</span><div><div class="poster-word">THE<br>VISION</div><span class="project-sub">THINK BEYOND THE FRAME</span></div></div></article>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><span class="script">Stories in a frame</span><h2>Banner <span>designs</span></h2></div><div class="section-note">03 — Digital campaigns</div></div>
+  <div class="project-grid reveal">
+    <article class="project"><div class="project-art art-b"><span class="project-tag">WEB BANNER / 01</span><div><div class="poster-word">CREATE<br>MORE.</div><span class="project-sub">YOUR NEXT BIG IDEA</span></div></div></article>
+    <article class="project"><div class="project-art art-e"><span class="project-tag">PROMOTION / 02</span><div><div class="poster-word">GO<br>BEYOND</div><span class="project-sub">MAKE IT MEMORABLE</span></div></div></article>
+    <article class="project"><div class="project-art art-c"><span class="project-tag">BRAND / 03</span><div><div class="poster-word">BUILT<br>TO LAST</div><span class="project-sub">DETAIL IS EVERYTHING</span></div></div></article>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><span class="script">Made for the feed</span><h2>Social <span>posts</span></h2></div><div class="section-note">04 — Social media creatives</div></div>
+  <div class="social-grid reveal">
+    <div class="social"><small>CDIEA / CREATIVE 01</small><strong>Think<br>different.</strong><small>DESIGN THAT SPEAKS</small></div>
+    <div class="social"><small>CAMPAIGN / 02</small><strong>Own<br>the night.</strong><small>MAKE YOUR MOMENT</small></div>
+    <div class="social"><small>STUDIO / 03</small><strong>Less noise.<br>More impact.</strong><small>KEEP IT CLEAR</small></div>
+    <div class="social"><small>CREATIVE / 04</small><strong>Ideas<br>into action.</strong><small>START SOMETHING</small></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><span class="script">Built to get noticed</span><h2>Thumbnail <span>designs</span></h2></div><div class="section-note">05 — YouTube & digital covers</div></div>
+  <p class="category-note">Bold compositions, clear focal points and strong visual hierarchy made to communicate an idea at a glance.</p>
+  <div class="project-grid reveal">
+    <article class="project"><div class="project-art art-e"><span class="project-tag">VIDEO THUMBNAIL / 01</span><div><div class="poster-word">THE<br>UNKNOWN</div><span class="project-sub">A STORY WORTH CLICKING</span></div></div></article>
+    <article class="project"><div class="project-art art-b"><span class="project-tag">VIDEO THUMBNAIL / 02</span><div><div class="poster-word">BEYOND<br>EARTH</div><span class="project-sub">DISCOVER THE IMPOSSIBLE</span></div></div></article>
+    <article class="project"><div class="project-art art-a"><span class="project-tag">VIDEO THUMBNAIL / 03</span><div><div class="poster-word">ONE<br>BIG IDEA</div><span class="project-sub">MAKE THEM LOOK TWICE</span></div></div></article>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><span class="script">A mark with meaning</span><h2>Logo <span>designs</span></h2></div><div class="section-note">06 — Brand identity</div></div>
+  <p class="category-note">Simple, memorable identity concepts built around shape, balance and a distinctive visual signature.</p>
+  <div class="logo-grid reveal">
+    <div class="logo-tile"><div class="logo-mark">N</div><span class="logo-caption">NORTH / IDENTITY 01</span></div>
+    <div class="logo-tile"><div class="logo-mark">O</div><span class="logo-caption">ORBIT / IDENTITY 02</span></div>
+    <div class="logo-tile"><div class="logo-mark">V</div><span class="logo-caption">VANTA / IDENTITY 03</span></div>
+    <div class="logo-tile"><div class="logo-mark">A</div><span class="logo-caption">AURA / IDENTITY 04</span></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><span class="script">Designed to be opened</span><h2>Book cover <span>designs</span></h2></div><div class="section-note">07 — Editorial & publishing</div></div>
+  <div class="project-grid book-grid reveal">
+    <article class="project book-cover"><div class="project-art art-c"><span class="project-tag">EDITORIAL / 01</span><div><div class="poster-word">THE<br>SILENT<br>HOUR</div><div class="poster-line"></div><span class="project-sub">A STUDY IN STILLNESS</span></div></div></article>
+    <article class="project book-cover"><div class="project-art art-d"><span class="project-tag">FICTION / 02</span><div><div class="poster-word">WILD<br>HORIZONS</div><div class="poster-line"></div><span class="project-sub">FIND YOUR WAY FORWARD</span></div></div></article>
+    <article class="project book-cover"><div class="project-art art-e"><span class="project-tag">NON-FICTION / 03</span><div><div class="poster-word">MIND<br>MATTERS</div><div class="poster-line"></div><span class="project-sub">THE ART OF THINKING</span></div></div></article>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><span class="script">Made for the real world</span><h2>Packaging <span>designs</span></h2></div><div class="section-note">08 — Product presentation</div></div>
+  <div class="project-grid reveal">
+    <article class="project"><div class="project-art art-d"><span class="project-tag">SKINCARE / 01</span><div><div class="poster-word">PURE<br>BOTANIC</div><span class="project-sub">LESS, BUT BETTER</span></div></div></article>
+    <article class="project"><div class="project-art art-c"><span class="project-tag">COFFEE / 02</span><div><div class="poster-word">DARK<br>ROAST</div><span class="project-sub">BREWED WITH CHARACTER</span></div></div></article>
+    <article class="project"><div class="project-art art-b"><span class="project-tag">TECH / 03</span><div><div class="poster-word">AUDIO<br>FORM</div><span class="project-sub">SOUND IN ITS ELEMENT</span></div></div></article>
+  </div>
+</div></section>
+<section class="section" id="videos"><div class="wrap">
+  <div class="section-head"><div><span class="script">Motion with meaning</span><h2>Edited <span>videos</span></h2></div><div class="section-note">09 — Video & motion</div></div>
+  <div class="video-layout reveal"><div class="video-feature"><div class="play"></div></div><div class="video-side"><span class="eyebrow">Beyond static design</span><h3>Make every frame count.</h3><p>Video edits, motion graphics and visual storytelling — crafted to hold attention and communicate an idea.</p><span class="project-sub">AFTER EFFECTS · PREMIERE PRO · DAVINCI RESOLVE</span></div></div>
+</div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="contact-panel">
+  <div class="contact-copy"><span class="script">Have a project in mind?</span><h2>LET’S MAKE<br><em style="font-family:'Playfair Display';color:var(--cyan)">something good.</em></h2><p>Whether it’s a fresh identity, a bold campaign or a creative collaboration, let’s turn your idea into something worth remembering.</p></div>
+  <div class="contact-card"><span class="contact-card-label">Start a conversation</span>
+    <form class="contact-form" id="contactForm" action="https://formsubmit.co/edittx23@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from the CDIEA website">
+      <input type="hidden" name="_template" value="table">
+      <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field"><label for="cfName">Name</label><input id="cfName" type="text" name="name" autocomplete="name" maxlength="100" required aria-describedby="cfNameError"><span class="field-error" id="cfNameError"></span></div>
+      <div class="field"><label for="cfEmail">Email</label><input id="cfEmail" type="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="cfEmailError"><span class="field-error" id="cfEmailError"></span></div>
+      <div class="field wide"><label for="cfSubject">Subject (optional)</label><input id="cfSubject" type="text" name="subject" maxlength="150"></div>
+      <div class="field wide"><label for="cfMessage">Message</label><textarea id="cfMessage" name="message" rows="4" maxlength="5000" required aria-describedby="cfMessageError"></textarea><span class="field-error" id="cfMessageError"></span></div>
+      <button class="form-submit wide" type="submit">Send message</button>
+      <div class="form-status wide" id="formStatus" role="status"></div>
+    </form>
+    <div class="email-line"><strong>edittx23@gmail.com</strong><a href="mailto:edittx23@gmail.com">EMAIL ↗</a></div>
+    <div class="contact-links"><a href="https://www.instagram.com/cdiea.23/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/Cdieaa" target="_blank" rel="noopener noreferrer">X / Twitter ↗</a><a href="https://www.linkedin.com/in/cdiea-x-92b045453/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+    <button class="copy-email" type="button" id="copyEmail">Copy email address</button><div class="copy-status" id="copyStatus" aria-live="polite"></div>
+  </div>
+</div></div></section>
+</main>
+<footer class="wrap footer"><span>© 2026 CDIEA — GRAPHIC DESIGNER</span><span>DESIGNED WITH INTENT.</span></footer>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const copyButton=document.getElementById('copyEmail');
+const copyStatus=document.getElementById('copyStatus');
+copyButton.addEventListener('click',async()=>{
+  const email='edittx23@gmail.com';
+  try{
+    await navigator.clipboard.writeText(email);
+    copyStatus.textContent='EMAIL COPIED — READY TO PASTE';
+  }catch(error){
+    const field=document.createElement('textarea');
+    field.value=email;document.body.appendChild(field);field.select();
+    document.execCommand('copy');field.remove();
+    copyStatus.textContent='EMAIL COPIED — READY TO PASTE';
+  }
+});
+const contactForm=document.getElementById('contactForm');
+const formStatus=document.getElementById('formStatus');
+const submitButton=contactForm.querySelector('.form-submit');
+const requiredFields=[...contactForm.querySelectorAll('[required]')];
+const emptyMessages={name:'Please enter your name.',email:'Please enter your email address.',message:'Please write a message.'};
+// The script shows its own messages; without JavaScript the browser's built-in checks still apply.
+contactForm.noValidate=true;
+function validateField(field){
+  const value=field.value.trim();
+  let message='';
+  if(!value)message=emptyMessages[field.name];
+  else if(field.type==='email'&&(field.validity.typeMismatch||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)))message='Please enter a valid email address.';
+  document.getElementById(field.id+'Error').textContent=message;
+  if(message)field.setAttribute('aria-invalid','true');else field.removeAttribute('aria-invalid');
+  return !message;
+}
+function setFormStatus(message,isError=false){
+  formStatus.classList.toggle('error',isError);
+  formStatus.textContent=message;
+}
+requiredFields.forEach(field=>field.addEventListener('input',()=>{if(field.hasAttribute('aria-invalid'))validateField(field)}));
+contactForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(submitButton.disabled)return;
+  setFormStatus('');
+  const invalid=requiredFields.filter(field=>!validateField(field));
+  if(invalid.length){invalid[0].focus();return}
+  const data=Object.fromEntries([...new FormData(contactForm)].map(([key,value])=>[key,value.trim()]));
+  if(data.subject)data._subject=data.subject;
+  submitButton.disabled=true;
+  submitButton.textContent='Sending…';
+  try{
+    const response=await fetch(contactForm.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify(data)
+    });
+    const result=await response.json();
+    // FormSubmit can answer 200 with success "false", e.g. before the address is activated.
+    if(!response.ok||String(result.success)!=='true')throw new Error(result.message||'HTTP '+response.status);
+    contactForm.reset();
+    setFormStatus('Message sent successfully!');
+  }catch(error){
+    console.error('Contact form:',error);
+    setFormStatus('Your message couldn’t be sent. Please try again, or email me directly using the address below.',true);
+  }finally{
+    submitButton.disabled=false;
+    submitButton.textContent='Send message';
+  }
+});
+</script>
+</body>
+</html>

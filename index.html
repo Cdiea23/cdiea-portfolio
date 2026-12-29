@@ -52,6 +52,46 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
 .form-status{color:var(--cyan);font-size:14px;line-height:1.5;text-align:center}.form-status:empty{display:none}.form-status.error{color:#ff9d9d}
 @media(max-width:700px){.contact-form input,.contact-form textarea{font-size:16px}}
 @media(max-width:390px){.contact-form{grid-template-columns:minmax(0,1fr)}}
+
+/* Subtle motion polish */
+@keyframes orb-drift {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(0,-9px,0) scale(1.025); }
+}
+@keyframes screen-drift {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+.orb { animation: orb-drift 8s ease-in-out infinite; }
+.screen { animation: screen-drift 7s ease-in-out infinite; }
+.btn, .skill, .project, .social, .logo-tile, .contact-links a, .copy-email {
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* CDIEA custom cursor — desktop only */
+@media (hover:hover) and (pointer:fine) {
+  body.cdiea-cursor-on, body.cdiea-cursor-on * { cursor: none !important; }
+  body.cdiea-cursor-on input, body.cdiea-cursor-on textarea { cursor: text !important; }
+  .cd-cursor-dot, .cd-cursor-ring { position: fixed; top: 0; left: 0; z-index: 99999; pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0); will-change: transform; }
+  .cd-cursor-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px rgba(33,200,255,.7); transition: opacity .2s; }
+  .cd-cursor-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1px solid rgba(238,248,255,.72); border-radius: 50%; display: grid; place-items: center; background: rgba(33,200,255,.055); backdrop-filter: blur(2px); transition: width .24s ease, height .24s ease, margin .24s ease, background .24s ease, border-color .24s ease, opacity .2s; }
+  .cd-cursor-ring span { color: var(--white); font: 8px 'DM Mono', monospace; letter-spacing: .08em; opacity: 0; transform: scale(.8); transition: opacity .18s, transform .18s; }
+  body.cdiea-cursor-on.cursor-visible .cd-cursor-dot, body.cdiea-cursor-on.cursor-visible .cd-cursor-ring { opacity: 1; }
+  body.cdiea-cursor-on.cursor-hover .cd-cursor-ring { width: 66px; height: 66px; margin: -33px 0 0 -33px; border-color: var(--cyan); background: rgba(5,10,16,.58); }
+  body.cdiea-cursor-on.cursor-hover .cd-cursor-ring span { opacity: 1; transform: scale(1); }
+  body.cdiea-cursor-on.cursor-down .cd-cursor-ring { width: 27px; height: 27px; margin: -13.5px 0 0 -13.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .cd-cursor-ring, .cd-cursor-dot, .cd-cursor-ring span { transition: none !important; } }
+
 </style>
 </head>
 <body>
@@ -177,7 +217,30 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
 </div></div></section>
 </main>
 <footer class="wrap footer"><span>© 2026 CDIEA — GRAPHIC DESIGNER</span><span>DESIGNED WITH INTENT.</span></footer>
+
+<div class="cd-cursor-dot" aria-hidden="true"></div>
+<div class="cd-cursor-ring" aria-hidden="true"><span></span></div>
 <script>
+// Subtle CDIEA cursor: a cyan point with a soft tracking ring. Native cursor stays on touch devices.
+(()=>{
+  if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const dot=document.querySelector('.cd-cursor-dot');
+  const ring=document.querySelector('.cd-cursor-ring');
+  if(!dot||!ring) return;
+  const label=ring.querySelector('span');
+  document.body.classList.add('cdiea-cursor-on');
+  let x=-100,y=-100,rx=-100,ry=-100,raf=0;
+  const move=e=>{x=e.clientX;y=e.clientY;document.body.classList.add('cursor-visible');dot.style.transform=`translate3d(${x}px,${y}px,0)`;if(!raf)raf=requestAnimationFrame(track)};
+  const track=()=>{rx+=(x-rx)*.22;ry+=(y-ry)*.22;ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;if(Math.abs(x-rx)>.15||Math.abs(y-ry)>.15){raf=requestAnimationFrame(track)}else raf=0};
+  const interactive=target=>target.closest('a,button,.project,.skill,[role="button"]');
+  document.addEventListener('pointermove',move,{passive:true});
+  document.addEventListener('pointerover',e=>{const el=interactive(e.target);if(el){document.body.classList.add('cursor-hover');label.textContent=el.closest('.project')?'VIEW':el.closest('.skill')?'INFO':'OPEN';}});
+  document.addEventListener('pointerout',e=>{if(interactive(e.target)&&(!e.relatedTarget||!interactive(e.relatedTarget)))document.body.classList.remove('cursor-hover')});
+  document.addEventListener('pointerdown',()=>document.body.classList.add('cursor-down'));
+  document.addEventListener('pointerup',()=>document.body.classList.remove('cursor-down'));
+  document.addEventListener('pointerleave',()=>document.body.classList.remove('cursor-visible','cursor-hover'));
+})();
+
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const copyButton=document.getElementById('copyEmail');

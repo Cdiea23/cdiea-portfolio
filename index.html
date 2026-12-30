@@ -82,7 +82,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
   body.cdiea-cursor-on, body.cdiea-cursor-on * { cursor: none !important; }
   body.cdiea-cursor-on input, body.cdiea-cursor-on textarea { cursor: text !important; }
   .cd-cursor-dot { position: fixed; top: 0; left: 0; z-index: 99999; pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0); will-change: transform; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px rgba(33,200,255,.7); transition: opacity .2s; }
-  .cd-spark { position: fixed; z-index: 99998; top: 0; left: 0; width: var(--spark-size,2px); height: var(--spark-size,2px); border-radius: 50%; pointer-events: none; opacity: 0; background: var(--spark-color,#b9f4ff); box-shadow: 0 0 5px 1px var(--spark-glow,rgba(33,200,255,.65)); transform: translate3d(0,0,0); animation: cd-spark-fly var(--spark-life,420ms) ease-out forwards; }
+  .cd-spark { position: fixed; z-index: 99998; top: 0; left: 0; width: var(--spark-size,2px); height: var(--spark-size,2px); border-radius: 50%; pointer-events: none; opacity: 0; background: var(--spark-color,#b9f4ff); box-shadow: 0 0 5px 1px var(--spark-glow,rgba(33,200,255,.65)); transform: translate3d(0,0,0); animation: cd-spark-fly var(--spark-life,420ms) cubic-bezier(.18,.65,.3,1) forwards; }
   @keyframes cd-spark-fly { 0% { opacity: 0; } 12% { opacity: .95; } 100% { opacity: 0; transform: translate3d(var(--spark-x),var(--spark-y),0) scale(.15); } }
   body.cdiea-cursor-on.cursor-visible .cd-cursor-dot { opacity: 1; }
 }
@@ -131,9 +131,105 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
 @media(max-width:700px){.contact{padding:38px 0 42px}.contact-panel{gap:20px;padding:20px}.contact-card{padding:16px}.contact h2{font-size:clamp(34px,9vw,48px)}.contact-form{gap:9px}.contact-form textarea{min-height:72px}}
 @media(prefers-reduced-motion:reduce){.hero>div:first-child>*,.hero-art,.reveal.show>.project,.reveal.show>.skill,.reveal.show>.social,.reveal.show>.logo-tile,.contact-panel.reveal.show .contact-copy,.contact-panel.reveal.show .contact-card{animation:none!important}.contact-panel:before{display:none}}
 
+
+/* CDIEA premium page entrance */
+html { scroll-padding-top: 92px; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: min(1120px,90%);
+  background: rgba(5,10,16,.84);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.12);
+  transition: background .35s ease, border-color .35s ease;
+}
+body.is-scrolling .topbar { background: rgba(5,10,16,.48); border:0!important; -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); box-shadow:0 12px 32px rgba(0,0,0,.18); }
+#cdiea-loader {
+  position: fixed; inset: 0; z-index: 100000;
+  display: grid; place-items: center;
+  background: #050a10;
+  opacity: 1; visibility: visible;
+  transition: opacity .65s cubic-bezier(.2,.7,.2,1), visibility .65s;
+}
+#cdiea-loader .loader-line {
+  width: 96px; height: 1px; overflow: hidden;
+  background: rgba(145,168,184,.16);
+  position: relative;
+}
+#cdiea-loader .loader-line::after {
+  content:""; position:absolute; inset:0 auto 0 0; width:100%;
+  background: linear-gradient(90deg, transparent, #21c8ff 18%, #dffaff 50%, #21c8ff 82%, transparent);
+  box-shadow: 0 0 9px rgba(33,200,255,.8);
+  transform: scaleX(0); transform-origin:left center;
+  animation: cdiea-loader-draw 1.4s cubic-bezier(.22,.72,.2,1) .08s both; animation-play-state:paused;
+}
+@keyframes cdiea-loader-draw { 0%{transform:scaleX(0);opacity:.55} 68%{transform:scaleX(.82);opacity:1} 88%{transform:scaleX(1);opacity:1} 100%{transform:scaleX(1);opacity:.92} }
+body.loader-started #cdiea-loader .loader-line::after { animation-play-state:running; }
+body:not(.page-ready) > header,
+body:not(.page-ready) > main,
+body:not(.page-ready) > footer { opacity:0; }
+body.page-ready > header, body.page-ready > main, body.page-ready > footer {
+  opacity:1; transition: opacity .55s ease;
+}
+#cdiea-loader.is-done { opacity:0; visibility:hidden; pointer-events:none; }
+body.is-loading { overflow:hidden; }
+@media (prefers-reduced-motion: reduce) {
+  #cdiea-loader .loader-line::after { animation-duration:.01ms; animation-play-state:running; }
+  #cdiea-loader, body.page-ready > header, body.page-ready > main, body.page-ready > footer { transition-duration:.01ms; }
+}
+
+
+/* Scroll choreography: calm, staggered reveals with a soft depth cue */
+.section-head.reveal, .category-note.reveal, .video-layout.reveal, .contact-panel.reveal {
+  transition-duration: 1s;
+}
+.project, .skill, .logo-tile, .social {
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s ease, border-color .4s ease;
+}
+.project:hover, .skill:hover, .logo-tile:hover, .social:hover {
+  transform: translateY(-5px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .project:hover, .skill:hover, .logo-tile:hover, .social:hover { transform:none; }
+}
+
+
+/* CDIEA refinement pass: softer header geometry, richer cursor glow and project lightbox */
+.topbar{border:0!important;border-bottom:0!important;border-radius:0 0 16px 16px;padding:0 22px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.topbar .logo{flex:0 0 auto;margin-right:auto;padding-right:34px;letter-spacing:.12em}
+.topbar .nav{margin-left:auto;gap:25px}
+.topbar .logo span{color:var(--cyan)}
+.skill{border-radius:12px;text-decoration:none;cursor:pointer}
+.project,.social,.logo-tile{border-radius:12px;cursor:zoom-in}
+.project:hover,.social:hover{border-color:rgba(33,200,255,.65);box-shadow:0 18px 44px rgba(0,170,255,.13)}
+.cdiea-lightbox{position:fixed;inset:0;z-index:100001;background:rgba(2,7,12,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:grid;place-items:center;padding:26px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.cdiea-lightbox.open{opacity:1;visibility:visible}
+.cdiea-lightbox.open ~ .cd-cursor-dot{opacity:1!important}
+.cdiea-lightbox-card{position:relative;width:min(860px,94vw);max-height:88vh;overflow:auto;background:linear-gradient(145deg,#0c1c29,#07111b);border:1px solid rgba(104,204,255,.3);border-radius:20px;box-shadow:0 30px 100px #000b,0 0 50px rgba(0,153,255,.12);padding:clamp(20px,4vw,36px);transform:translateY(18px) scale(.975);transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+.cdiea-lightbox.open .cdiea-lightbox-card{transform:none}
+.cdiea-lightbox-close{position:sticky;top:0;float:right;border:1px solid rgba(104,204,255,.3);background:#102638;color:#fff;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer;z-index:2}
+.cdiea-lightbox-art{min-height:320px;border-radius:13px;overflow:hidden;border:1px solid rgba(104,204,255,.16)}
+.cdiea-lightbox-art .project-art{min-height:320px;padding:clamp(24px,5vw,55px)}
+.cdiea-lightbox-art .poster-word{font-size:clamp(42px,8vw,82px)}
+.cdiea-lightbox-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;color:var(--cyan);font:10px 'DM Mono';letter-spacing:.13em;text-transform:uppercase}
+.cdiea-lightbox-title{font-size:clamp(25px,4vw,42px);line-height:1;margin:12px 0 8px;letter-spacing:-.05em}
+.cdiea-lightbox-caption{color:var(--muted);font-size:14px;line-height:1.75;margin:0;white-space:pre-wrap}
+.cdiea-lightbox-hint{font:9px 'DM Mono';color:#6f91a5;letter-spacing:.1em;margin-top:22px}
+@media(max-width:700px){.topbar{width:100%;border-radius:0 0 13px 13px;padding:0 5%;height:68px}.topbar .logo{padding-right:12px;font-size:18px}.topbar .nav{gap:12px;font-size:9px}.cdiea-lightbox{padding:12px}.cdiea-lightbox-art,.cdiea-lightbox-art .project-art{min-height:230px}}
+@media (hover:hover) and (pointer:fine){
+ .cd-cursor-dot{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:#8ceaff;box-shadow:0 0 10px 3px rgba(33,200,255,.85),0 0 25px 8px rgba(0,145,255,.38),0 0 42px 13px rgba(0,145,255,.16)}
+ .cd-cursor-dot{z-index:100004!important;width:8px;height:8px;margin:-4px 0 0 -4px;background:#a8f0ff;box-shadow:0 0 12px 4px rgba(33,200,255,.95),0 0 30px 12px rgba(0,145,255,.48),0 0 54px 20px rgba(0,145,255,.2)}
+ .cd-spark{z-index:100003!important}
+ .cd-click-ripple{position:fixed;left:0;top:0;width:8px;height:8px;border:1px solid rgba(185,245,255,.95);border-radius:50%;pointer-events:none;z-index:100002;transform:translate(-50%,-50%) scale(.15);opacity:.9;box-shadow:0 0 8px rgba(33,200,255,.45);animation:cd-click-expand .62s cubic-bezier(.16,.7,.25,1) forwards}
+ @keyframes cd-click-expand{0%{transform:translate(-50%,-50%) scale(.15);opacity:.9;border-width:1.5px}70%{opacity:.45;border-width:1px}100%{transform:translate(-50%,-50%) scale(5.2);opacity:0;border-width:.35px}}
+}
+
 </style>
 </head>
-<body>
+<body class="is-loading">
+<div id="cdiea-loader" aria-label="Loading website"><span class="loader-line"></span></div>
 <header class="wrap topbar">
   <a class="logo" href="#home">CD<span>I</span>EA.</a>
   <nav class="nav"><a href="#skills">Skills</a><a href="#work">Portfolio</a><a href="#videos">Videos</a><a href="#contact">Contact ↗</a></nav>
@@ -150,7 +246,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
     <div class="orb"></div><div class="hex h1"></div><div class="hex h2"></div><div class="hex h3"></div>
     <div class="screen"><div class="screen-top"><i></i><i></i><i></i></div><div class="screen-content"><div class="screen-side"></div><div class="screen-main"><b></b><span></span><span></span></div></div></div><div class="stand"></div>
     
-    <div class="float f1">CREATIVE<br>STUDIO / 01</div><div class="float f2">IDEAS → VISUALS</div>
+    <div class="float f1">CDIEA<br>STUDIO / 01</div><div class="float f2">IDEAS → VISUALS</div>
   </div>
 </section>
 <section class="section" id="skills"><div class="wrap">
@@ -158,13 +254,13 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
   <div class="skills-layout reveal">
     <div><p style="color:var(--muted);line-height:1.8;font-size:14px">From a first rough idea to a polished final visual, I bring design, composition and detail together to build a clear visual identity.</p></div>
     <div class="skill-list">
-      <div class="skill"><small>01 / DESIGN</small><b>Graphic Design</b></div><div class="skill"><small>02 / TYPE</small><b>Typography</b></div>
-      <div class="skill"><small>03 / BRAND</small><b>Visual Identity</b></div><div class="skill"><small>04 / DIGITAL</small><b>Social Media Design</b></div>
-      <div class="skill"><small>05 / IMAGE</small><b>Photo Manipulation</b></div><div class="skill"><small>06 / MOTION</small><b>Video Editing</b></div>
-      <div class="skill"><small>07 / YOUTUBE</small><b>Thumbnail Design</b></div>
-      <div class="skill"><small>08 / IDENTITY</small><b>Logo Design</b></div>
-      <div class="skill"><small>09 / EDITORIAL</small><b>Book Cover Design</b></div>
-      <div class="skill"><small>10 / PRODUCT</small><b>Packaging Design</b></div>
+      <a class="skill" href="#work"><small>01 / DESIGN ↗</small><b>Graphic Design</b></a><a class="skill" href="#work"><small>02 / TYPE ↗</small><b>Typography</b></a>
+      <a class="skill" href="#logos"><small>03 / BRAND ↗</small><b>Visual Identity</b></a><a class="skill" href="#social"><small>04 / DIGITAL ↗</small><b>Social Media Design</b></a>
+      <a class="skill" href="#work"><small>05 / IMAGE ↗</small><b>Photo Manipulation</b></a><a class="skill" href="#videos"><small>06 / MOTION ↗</small><b>Video Editing</b></a>
+      <a class="skill" href="#thumbnails"><small>07 / YOUTUBE ↗</small><b>Thumbnail Design</b></a>
+      <a class="skill" href="#logos"><small>08 / IDENTITY ↗</small><b>Logo Design</b></a>
+      <a class="skill" href="#books"><small>09 / EDITORIAL ↗</small><b>Book Cover Design</b></a>
+      <a class="skill" href="#packaging"><small>10 / PRODUCT ↗</small><b>Packaging Design</b></a>
     </div>
   </div>
 </div></section>
@@ -179,7 +275,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
     <article class="project"><div class="project-art art-f"><span class="project-tag">ART DIRECTION / 006</span><div><div class="poster-word">THE<br>VISION</div><span class="project-sub">THINK BEYOND THE FRAME</span></div></div></article>
   </div>
 </div></section>
-<section class="section"><div class="wrap">
+<section class="section" id="banners"><div class="wrap">
   <div class="section-head"><div><span class="script">Stories in a frame</span><h2>Banner <span>designs</span></h2></div><div class="section-note">03 — Digital campaigns</div></div>
   <div class="project-grid reveal">
     <article class="project"><div class="project-art art-b"><span class="project-tag">WEB BANNER / 01</span><div><div class="poster-word">CREATE<br>MORE.</div><span class="project-sub">YOUR NEXT BIG IDEA</span></div></div></article>
@@ -187,7 +283,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
     <article class="project"><div class="project-art art-c"><span class="project-tag">BRAND / 03</span><div><div class="poster-word">BUILT<br>TO LAST</div><span class="project-sub">DETAIL IS EVERYTHING</span></div></div></article>
   </div>
 </div></section>
-<section class="section"><div class="wrap">
+<section class="section" id="social"><div class="wrap">
   <div class="section-head"><div><span class="script">Made for the feed</span><h2>Social <span>posts</span></h2></div><div class="section-note">04 — Social media creatives</div></div>
   <div class="social-grid reveal">
     <div class="social"><small>CDIEA / CREATIVE 01</small><strong>Think<br>different.</strong><small>DESIGN THAT SPEAKS</small></div>
@@ -196,7 +292,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
     <div class="social"><small>CREATIVE / 04</small><strong>Ideas<br>into action.</strong><small>START SOMETHING</small></div>
   </div>
 </div></section>
-<section class="section"><div class="wrap">
+<section class="section" id="thumbnails"><div class="wrap">
   <div class="section-head"><div><span class="script">Built to get noticed</span><h2>Thumbnail <span>designs</span></h2></div><div class="section-note">05 — YouTube & digital covers</div></div>
   <p class="category-note">Bold compositions, clear focal points and strong visual hierarchy made to communicate an idea at a glance.</p>
   <div class="project-grid reveal">
@@ -205,7 +301,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
     <article class="project"><div class="project-art art-a"><span class="project-tag">VIDEO THUMBNAIL / 03</span><div><div class="poster-word">ONE<br>BIG IDEA</div><span class="project-sub">MAKE THEM LOOK TWICE</span></div></div></article>
   </div>
 </div></section>
-<section class="section"><div class="wrap">
+<section class="section" id="logos"><div class="wrap">
   <div class="section-head"><div><span class="script">A mark with meaning</span><h2>Logo <span>designs</span></h2></div><div class="section-note">06 — Brand identity</div></div>
   <p class="category-note">Simple, memorable identity concepts built around shape, balance and a distinctive visual signature.</p>
   <div class="logo-grid reveal">
@@ -215,7 +311,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
     <div class="logo-tile"><div class="logo-mark">A</div><span class="logo-caption">AURA / IDENTITY 04</span></div>
   </div>
 </div></section>
-<section class="section"><div class="wrap">
+<section class="section" id="books"><div class="wrap">
   <div class="section-head"><div><span class="script">Designed to be opened</span><h2>Book cover <span>designs</span></h2></div><div class="section-note">07 — Editorial & publishing</div></div>
   <div class="project-grid book-grid reveal">
     <article class="project book-cover"><div class="project-art art-c"><span class="project-tag">EDITORIAL / 01</span><div><div class="poster-word">THE<br>SILENT<br>HOUR</div><div class="poster-line"></div><span class="project-sub">A STUDY IN STILLNESS</span></div></div></article>
@@ -223,7 +319,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
     <article class="project book-cover"><div class="project-art art-e"><span class="project-tag">NON-FICTION / 03</span><div><div class="poster-word">MIND<br>MATTERS</div><div class="poster-line"></div><span class="project-sub">THE ART OF THINKING</span></div></div></article>
   </div>
 </div></section>
-<section class="section"><div class="wrap">
+<section class="section" id="packaging"><div class="wrap">
   <div class="section-head"><div><span class="script">Made for the real world</span><h2>Packaging <span>designs</span></h2></div><div class="section-note">08 — Product presentation</div></div>
   <div class="project-grid reveal">
     <article class="project"><div class="project-art art-d"><span class="project-tag">SKINCARE / 01</span><div><div class="poster-word">PURE<br>BOTANIC</div><span class="project-sub">LESS, BUT BETTER</span></div></div></article>
@@ -258,44 +354,133 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.to
 <footer class="wrap footer"><span>© 2026 CDIEA — GRAPHIC DESIGNER</span><span>DESIGNED WITH INTENT.</span></footer>
 
 <div class="cd-cursor-dot" aria-hidden="true"></div>
+<div class="cdiea-lightbox" id="cdieaLightbox" aria-hidden="true"><div class="cdiea-lightbox-card" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle"><button class="cdiea-lightbox-close" type="button" aria-label="Close preview">×</button><div class="cdiea-lightbox-art" id="lightboxArt"></div><div class="cdiea-lightbox-meta"><span id="lightboxTag"></span><span>CDIEA / SELECTED WORK</span></div><h2 class="cdiea-lightbox-title" id="lightboxTitle"></h2><p class="cdiea-lightbox-caption" id="lightboxCaption"></p><div class="cdiea-lightbox-hint">PRESS ESC OR CLICK OUTSIDE TO CLOSE</div></div></div>
 <script>
-// CDIEA spark-trail cursor: keep the original cyan dot and replace the orbiting ring with tiny fading sparks.
+
+// Smooth centered loader: let the stroke finish before softly revealing the page.
+(()=>{
+  const loader=document.getElementById('cdiea-loader');
+  let finished=false;
+  const finish=()=>{
+    if(finished) return;
+    finished=true;
+    document.body.classList.add('loader-started');
+    // Match the draw animation so the reveal never cuts the line mid-motion.
+    setTimeout(()=>{
+      document.body.classList.add('page-ready');
+      document.body.classList.remove('is-loading');
+      loader?.classList.add('is-done');
+      setTimeout(()=>loader?.remove(),900);
+    },1450);
+  };
+  if(document.readyState==='complete') finish();
+  else window.addEventListener('load',finish,{once:true});
+  // Fallback only for unusually slow external assets.
+  setTimeout(()=>{if(!finished) finish();},6500);
+})();
+
+// Slightly richer scroll polish without heavy parallax or motion overload.
+(()=>{
+  let ticking=false;
+  const update=()=>{
+    document.body.classList.toggle('is-scrolling',window.scrollY>12);
+    ticking=false;
+  };
+  window.addEventListener('scroll',()=>{
+    if(!ticking){requestAnimationFrame(update);ticking=true;}
+  },{passive:true});
+})();
+
+// CDIEA smooth cursor: interpolate the dot with requestAnimationFrame and emit a light, capped spark trail.
 (()=>{
   if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const dot=document.querySelector('.cd-cursor-dot');
   if(!dot) return;
   document.body.classList.add('cdiea-cursor-on');
-  let lastX=-100,lastY=-100,lastEmit=0;
-  const colors=['#d9fbff','#8deaff','#35cfff','#ffffff'];
+  let targetX=-100,targetY=-100,currentX=-100,currentY=-100;
+  let lastSparkX=-100,lastSparkY=-100,lastEmit=0,raf=0,active=true;
+  const maxSparks=26;
+  const colors=['#d9fbff','#8deaff','#35cfff','#ffffff','#55bfff','#b7f5ff'];
   const spark=(x,y)=>{
+    if(document.querySelectorAll('.cd-spark').length>=maxSparks) return;
     const el=document.createElement('i');
     el.className='cd-spark';
     const angle=Math.random()*Math.PI*2;
-    const distance=8+Math.random()*17;
+    const distance=7+Math.random()*17;
     el.style.left=x+'px'; el.style.top=y+'px';
     el.style.setProperty('--spark-x',(Math.cos(angle)*distance)+'px');
-    el.style.setProperty('--spark-y',(Math.sin(angle)*distance-5)+'px');
-    el.style.setProperty('--spark-size',(1+Math.random()*1.7)+'px');
-    el.style.setProperty('--spark-life',(300+Math.random()*220)+'ms');
+    el.style.setProperty('--spark-y',(Math.sin(angle)*distance-3)+'px');
+    el.style.setProperty('--spark-size',(1.2+Math.random()*1.5)+'px');
+    el.style.setProperty('--spark-life',(360+Math.random()*180)+'ms');
     el.style.setProperty('--spark-color',colors[Math.floor(Math.random()*colors.length)]);
-    el.style.setProperty('--spark-glow','rgba(33,200,255,'+(0.35+Math.random()*.4)+')');
+    el.style.setProperty('--spark-glow','rgba(33,200,255,'+(0.42+Math.random()*.38)+')');
     document.body.appendChild(el);
     el.addEventListener('animationend',()=>el.remove(),{once:true});
   };
-  const move=e=>{
-    const x=e.clientX,y=e.clientY;
-    dot.style.transform=`translate3d(${x}px,${y}px,0)`;
-    document.body.classList.add('cursor-visible');
+  const animate=()=>{
+    if(!active){raf=0;return;}
+    // Exponential easing avoids the abrupt left-to-right jumps on fast pointer movement.
+    currentX+=(targetX-currentX)*.24;
+    currentY+=(targetY-currentY)*.24;
+    if(Math.abs(targetX-currentX)<.12) currentX=targetX;
+    if(Math.abs(targetY-currentY)<.12) currentY=targetY;
+    dot.style.transform=`translate3d(${currentX}px,${currentY}px,0)`;
     const now=performance.now();
-    if(now-lastEmit>17 && (Math.abs(x-lastX)+Math.abs(y-lastY)>2)){
-      // A few fine sparks scatter behind the pointer, like a small sparkler.
-      const count=1+(Math.random()>.48?1:0);
-      for(let i=0;i<count;i++) spark(x+(Math.random()-.5)*3,y+(Math.random()-.5)*3);
-      lastEmit=now; lastX=x; lastY=y;
+    const dx=currentX-lastSparkX,dy=currentY-lastSparkY;
+    if(now-lastEmit>32 && dx*dx+dy*dy>100){
+      spark(currentX,currentY);
+      lastEmit=now;lastSparkX=currentX;lastSparkY=currentY;
     }
+    raf=requestAnimationFrame(animate);
+  };
+  const move=e=>{
+    targetX=e.clientX;targetY=e.clientY;
+    document.body.classList.toggle('cursor-hover',!!e.target.closest('a,button,.project,.social,.logo-tile,.skill'));
+    document.body.classList.add('cursor-visible');
+    active=true;
+    if(!raf) raf=requestAnimationFrame(animate);
   };
   document.addEventListener('pointermove',move,{passive:true});
-  document.addEventListener('pointerleave',()=>document.body.classList.remove('cursor-visible'));
+  document.addEventListener('pointerleave',()=>{
+    document.body.classList.remove('cursor-visible');
+    active=false;
+    if(raf){cancelAnimationFrame(raf);raf=0;}
+  });
+  document.addEventListener('pointerenter',()=>{active=true;if(!raf)raf=requestAnimationFrame(animate);});
+  // A single expanding, fading outline appears at the exact click point.
+  document.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch') return;
+    const ripple=document.createElement('i');ripple.className='cd-click-ripple';
+    ripple.style.left=e.clientX+'px';ripple.style.top=e.clientY+'px';
+    document.body.appendChild(ripple);ripple.addEventListener('animationend',()=>ripple.remove(),{once:true});
+  },{passive:true});
+})();
+
+
+// Portfolio project preview: open each artwork in a focused, zoomed lightbox.
+(()=>{
+ const box=document.getElementById('cdieaLightbox'); if(!box)return;
+ const art=box.querySelector('#lightboxArt'), tag=box.querySelector('#lightboxTag'), title=box.querySelector('#lightboxTitle'), caption=box.querySelector('#lightboxCaption');
+ const close=()=>{box.classList.remove('open');box.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+ document.querySelectorAll('.project,.social,.logo-tile').forEach((card,index)=>{
+  card.setAttribute('tabindex','0');card.setAttribute('role','button');
+  const open=()=>{
+   const visual=card.querySelector('.project-art')||card;
+   art.innerHTML='';const clone=visual.cloneNode(true);clone.style.minHeight='320px';art.appendChild(clone);
+   const t=card.querySelector('.project-tag,.social small,.logo-caption');
+   const h=card.querySelector('.poster-word,.social strong,.logo-mark');
+   const sub=card.querySelector('.project-sub');
+   tag.textContent=t?.textContent?.trim()||'CDIEA / CREATIVE WORK';
+   title.textContent=(h?.innerText||'Selected creation').replace(/\n/g,' ').trim();
+   caption.textContent=sub?.textContent?.trim()||'Project caption can be added here.';
+   box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';box.querySelector('.cdiea-lightbox-close').focus();
+  };
+  card.addEventListener('click',e=>{e.preventDefault();open()});
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+ });
+ box.querySelector('.cdiea-lightbox-close').addEventListener('click',close);
+ box.addEventListener('click',e=>{if(e.target===box)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open'))close()});
 })();
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
